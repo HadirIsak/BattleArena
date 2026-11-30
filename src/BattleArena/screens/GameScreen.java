@@ -25,7 +25,8 @@ public class GameScreen extends JPanel {
     private final HPBar cpHpBar;
 
     private JTextArea battleLog;
-    private final JButton[] actionButtons = new JButton[3];
+    private final GameButton[] actionButtons = new GameButton[3];
+
 
     private boolean resultShown = false;
 
@@ -58,9 +59,6 @@ public class GameScreen extends JPanel {
         background.setBounds(0, 0, 1700, 1000);
         add(background);
 
-        // Header
-        add(new Header());
-
 
         // Player character
         entity.setBounds(250, 300, 350, 500);
@@ -81,11 +79,16 @@ public class GameScreen extends JPanel {
         add(cpHpBar);
 
         // Action buttons
-        int[] buttonX = {100, 375, 650};
+        int[] buttonY = {700, 800, 900};
 
         for (int i = 0; i < actionButtons.length; i++) {
-            GameButton button = new GameButton("");
-            button.setBounds(buttonX[i], 700, 250, 65);
+
+            GameButton button = new GameButton(
+                    "/BattleArena/ButtonImages/attackbutton.png",
+                    550, 65
+            );
+
+            button.setBounds(100, buttonY[i], 550, 65);
             button.setVisible(false);
 
             final int index = i;
@@ -96,10 +99,14 @@ public class GameScreen extends JPanel {
         }
 
         // Exit button
-        GameButton exitButton = new GameButton("EXIT");
-        exitButton.setBounds(450, 800, 250, 65);
-        exitButton.addActionListener(e -> frame.showStartingScreen());
-        add(exitButton);
+        // Back
+        GameButton backButton = new GameButton(
+                "/BattleArena/ButtonImages/backbutton.png",
+                300, 100
+        );
+        backButton.setBounds(50, 50, 400, 70);
+        backButton.addActionListener(e -> frame.showStartingScreen());
+        add(backButton);
 
         createBattleLog();
 
@@ -124,12 +131,28 @@ public class GameScreen extends JPanel {
         List<CombatAction> availableActions = game.getAvailableActions();
 
         for (int i = 0; i < actionButtons.length; i++) {
-            if (i < availableActions.size()) {
-                CombatAction action = availableActions.get(i);
 
-                actionButtons[i].setText(action.getDescription());
-                actionButtons[i].setVisible(true);
-                actionButtons[i].setEnabled(action.isAvailable());
+            if (i < availableActions.size()) {
+
+                CombatAction action = availableActions.get(i);
+                GameButton button = actionButtons[i];
+
+                String imageName = switch (action.getType()) {
+                    case ATTACK -> "attackbutton";
+                    case BLOCK -> "blockbutton";
+                    case HEAL -> "healbutton";
+                    default -> "attackbutton";
+                };
+
+                button.setButtonImage(
+                        "/BattleArena/ButtonImages/" + imageName + ".png",
+                        550, 65
+                );
+
+                button.setText(action.getDescription());
+                button.setEnabled(action.isAvailable());
+                button.setVisible(true);
+
             } else {
                 actionButtons[i].setVisible(false);
             }
@@ -311,7 +334,7 @@ public class GameScreen extends JPanel {
 
         JScrollPane logScrollPane = new JScrollPane(battleLog);
 
-        logScrollPane.setBounds(1250, 650, 450, 250);
+        logScrollPane.setBounds(1250, 750, 450, 250);
         logScrollPane.setOpaque(false);
         logScrollPane.setBackground(new Color(0, 0, 0, 0));
         logScrollPane.setBorder(null);

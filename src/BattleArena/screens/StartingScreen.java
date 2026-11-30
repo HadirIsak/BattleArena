@@ -16,9 +16,6 @@ public class StartingScreen extends JPanel {
         setLayout(null);
         setBackground(new Color(230, 230, 240));
 
-        Header header = new Header();
-        add(header);
-
         JLabel usernameLabel = new JLabel("Enter Username:");
         usernameLabel.setFont(new Font("Serif", Font.BOLD, 25));
         usernameLabel.setForeground(new Color(255, 255, 255));
@@ -33,11 +30,11 @@ public class StartingScreen extends JPanel {
         add(usernameField);
 
         GameButton startButton = new GameButton(
-                "/BattleArena/ButtonImages/PlayButton.png",
+                "/BattleArena/ButtonImages/playbutton.png",
                 400, 120
         );
 
-        startButton.setBounds(650, 590, 400, 70);
+        startButton.setBounds(650, 590, 400, 100);
 
         startButton.addActionListener(e ->
                 frame.showCharacterSelectScreen(usernameField.getText())
@@ -46,11 +43,11 @@ public class StartingScreen extends JPanel {
         add(startButton);
 
         GameButton historyButton = new GameButton(
-                "/BattleArena/ButtonImages/MatchHistoryButton.png",
-                400, 120
+                "/BattleArena/ButtonImages/matchhistorybutton.png",
+                400, 130
         );
 
-        historyButton.setBounds(650, 700, 400, 70);
+        historyButton.setBounds(650, 700, 400, 100);
 
         historyButton.addActionListener(e ->
                 frame.showMatchHistoryScreen()
@@ -59,11 +56,11 @@ public class StartingScreen extends JPanel {
         add(historyButton);
 
         GameButton quitButton = new GameButton(
-                "/BattleArena/ButtonImages/QuitButton.png",
+                "/BattleArena/ButtonImages/quitbutton.png",
                 400, 120
         );
 
-        quitButton.setBounds(650, 810, 400, 60);
+        quitButton.setBounds(650, 810, 400, 100);
 
         quitButton.addActionListener(e -> System.exit(0));
 

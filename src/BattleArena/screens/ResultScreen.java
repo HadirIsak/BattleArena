@@ -17,7 +17,6 @@ public class ResultScreen extends JPanel {
         setLayout(null);
         setBackground(new Color(230, 230, 240));
 
-        add(new Header());
 
         JLabel title = new JLabel("GAME OVER");
         title.setFont(new Font("Serif", Font.BOLD, 55));

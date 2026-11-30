@@ -18,7 +18,7 @@ import java.awt.*;
 public class Frame extends JFrame {
 
     private static final int WIDTH = 1700;
-    private static final int HEIGHT = 1000;
+    private static final int HEIGHT = 1035;
 
     private final CardLayout cardLayout;
     private final JPanel mainPanel;
@@ -31,7 +31,7 @@ public class Frame extends JFrame {
     private GameScreen gameScreen;
 
     public Frame() {
-        setTitle("Battle Mania");
+        setTitle("Battle Arena");
         setSize(WIDTH, HEIGHT);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
